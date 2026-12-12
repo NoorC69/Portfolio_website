@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noordeep Cheema · Aerospace Engineer</title>
+  <meta name="description" content="Portfolio of Noordeep Cheema, aerospace engineer working on space systems, ISRU additive manufacturing, structures and ground-segment software.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="Noordeep Cheema · Aerospace Engineer">
+  <meta property="og:description" content="Space systems, ISRU manufacturing and ground-segment software.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/cansat/team-canada-singapore.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2305070d%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-family=%27monospace%27 fill=%27%23ff6a3d%27 text-anchor=%27middle%27%3ENC%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar" id="bar">
+    <a class="logo" href="#top" aria-label="Noordeep Cheema, home">
+      <span class="logo-mark">NC</span><span class="logo-dot" aria-hidden="true"></span>
+      <span class="logo-status">NOMINAL</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="clock" aria-hidden="true">
+      <span class="clock-row"><i>MET</i><b id="met">T+ 00:00:00</b></span>
+      <span class="clock-row"><i>UTC</i><b id="utc">--:--:--</b></span>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+
+  <aside class="gauge" id="gauge" aria-hidden="true">
+    <div class="gauge-phase" id="gaugePhase">LIFTOFF</div>
+    <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div><div class="gauge-marker" id="gaugeMarker"></div></div>
+    <div class="gauge-alt"><b id="gaugeAlt">0.0</b><i>km</i></div>
+    <div class="gauge-karman">100 km<br>KÁRMÁN</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <svg class="arc" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        <path id="arcPath" d="M-20 720 C 260 700, 520 520, 700 300 S 1060 40, 1240 -10" />
+      </svg>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroKicker"></p>
+          <h1 id="heroName" class="display"></h1>
+          <p class="lede" id="heroLede"></p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">See the work <span aria-hidden="true">↓</span></a>
+            <a class="btn" id="heroCv" href="#" download>Download CV</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="cam" id="cam" aria-live="off">
+          <div class="cam-frame brackets">
+            <div class="cam-layer" id="camA"></div>
+            <div class="cam-layer" id="camB"></div>
+            <div class="cam-hud top"><span>CAM-<b id="camIdx">01</b></span><span class="rec"><i></i> LIVE</span></div>
+            <div class="cam-hud bottom"><span id="camTitle"></span><span id="camCount"></span></div>
+            <div class="cam-bar"><i id="camBar"></i></div>
+          </div>
+          <figcaption id="camCaption"></figcaption>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#stats" aria-label="Scroll down"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Highlights"><div class="wrap"><ul id="statList"></ul></div></section>
+
+    <section class="sec" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="tag reveal">01 / About</p>
+          <h2 class="statement reveal" id="aboutStatement"></h2>
+        </div>
+        <div class="about-side reveal">
+          <div id="aboutBody"></div>
+          <dl class="facts" id="aboutFacts"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <div class="wrap exp-grid">
+        <div class="exp-head">
+          <p class="tag reveal">02 / Experience</p>
+          <h2 class="h2 reveal">Where I've been <em>flight-testing</em> ideas</h2>
+          <div class="edu reveal" id="eduList"></div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="sec" id="projects">
+      <div class="wrap">
+        <p class="tag reveal">03 / Projects</p>
+        <div class="sec-head">
+          <h2 class="h2 reveal">Selected <em>missions</em></h2>
+          <div class="chips reveal" id="projectChips" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="doc-row reveal">
+          <span>Want the full technical write-ups?</span>
+          <a class="btn" id="portfolioPdf" href="#" download>Technical portfolio (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="leadership">
+      <div class="wrap">
+        <p class="tag reveal">04 / Leadership & recognition</p>
+        <h2 class="h2 reveal">Building the <em>community</em> around the hardware</h2>
+        <div class="lead-grid" id="leadGrid"></div>
+        <div class="awards" id="awards"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="wrap">
+        <p class="tag reveal">05 / Toolkit</p>
+        <div class="skill-grid" id="skillGrid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="gallery">
+      <div class="wrap">
+        <p class="tag reveal">06 / Gallery</p>
+        <div class="sec-head">
+          <h2 class="h2 reveal">Field <em>notes</em></h2>
+          <div class="chips reveal" id="galleryChips" role="group" aria-label="Filter gallery"></div>
+        </div>
+        <div class="masonry" id="masonry"></div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact">
+      <div class="wrap">
+        <p class="tag reveal">07 / Contact</p>
+        <h2 class="mega reveal">Let's build something<br>that <em>flies</em>.</h2>
+        <div class="contact-row reveal">
+          <a class="mail" id="mailLink" href="#"><span id="mailText"></span><i>↗</i></a>
+          <button class="btn" id="copyMail" type="button">Copy email</button>
+        </div>
+        <ul class="links reveal" id="linkList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="year"></span> Noordeep Cheema · Toronto</span>
+      <span class="mono">Hand-built with plain HTML, CSS and JavaScript.</span>
+      <a href="#top">Back to launch pad ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="mTitle">
+    <button class="x" data-close aria-label="Close project">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <dialog class="lb" id="lb" aria-label="Media viewer">
+    <button class="lb-x" id="lbClose" aria-label="Close viewer">×</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure class="lb-stage" id="lbStage"></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </dialog>
+
+  <noscript><p style="padding:2rem;color:#ece8df">This site needs JavaScript. Reach me at cheema.noordeep@gmail.com.</p></noscript>
+
+  <script src="data/site.js"></script>
+  <script src="data/media.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
