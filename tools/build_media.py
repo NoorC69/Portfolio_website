@@ -35,8 +35,9 @@ OUT = ROOT / "data" / "media.js"
 CAPTIONS = MEDIA / "captions.json"
 
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
-HEIC = {".heic", ".heif"}
 VID = {".mp4", ".webm"}
+PDF = {".pdf"}
+MODEL = {".glb", ".gltf"}
 CONVERT_VID = {".mov", ".m4v", ".avi", ".mkv"}
 
 MAX_SIDE = 2000      # photos larger than this get resized
@@ -176,9 +177,13 @@ def main():
         for f in sorted(p for p in c.iterdir() if p.is_file()):
             ext = f.suffix.lower()
             if ext in IMG:
-                kind = "image"
+            kind = "image"
             elif ext in VID:
-                kind = "video"
+            kind = "video"
+            elif ext in PDF:
+            kind = "pdf"
+            elif ext in MODEL:
+            kind = "model"
             else:
                 continue
             key = f"{c.name}/{f.stem}"
