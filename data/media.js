@@ -600,13 +600,6 @@ window.MEDIA = [
     "poster": null
   },
   {
-    "alt": "VID 20251107 WA0001 (1)",
-    "featured": false,
-    "w": 848,
-    "h": 480,
-    "poster": "media/_posters/VID-20251107-WA0001 (1).jpg"
-  },
-  {
     "id": "pid/VID-20251107-WA0001 (1)",
     "src": "media/pid/VID-20251107-WA0001 (1).mp4",
     "type": "video",
@@ -813,7 +806,7 @@ window.MEDIA = [
     "w": 1980,
     "h": 1800,
     "poster": null
-  }
+  },
   {
     "id": "rheos/Project Rheos SRR Review v2.pdf",
     "src": "media/rheos/Project Rheos SRR Review v2.pdf",
@@ -826,10 +819,10 @@ window.MEDIA = [
     "w": 1920,
     "h": 1800,
     "poster": null
-  }
+  },
   {
     "id": "rheos/Project_Rheos_MDR.pdf",
-    "src": "media/rheos/Project_Rheos_MDR",
+    "src": "media/rheos/Project_Rheos_MDR.pdf",
     "type": "pdf",
     "category": "rheos",
     "title": "Project MDR Review",
