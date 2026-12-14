@@ -46,5 +46,4 @@ To preview locally: `python tools/build_media.py` (refreshes `data/media.js`), t
 Everything lives in `data/site.js`: headline, stats, experience, projects, awards, skills, links.
 Set `github:` there once you want a GitHub button to appear. Replace the PDFs in `assets/docs/` to update downloads.
 
-## Note on privacy
-The CV PDF in `assets/docs/` includes your phone number and will be public. Swap in a version without it if you prefer.
+
