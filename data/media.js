@@ -586,6 +586,26 @@ window.MEDIA = [
     "h": 1280,
     "poster": null
   },
+    {
+    "id": "metrocketry/Full Rocket Assembly.glb",
+    "src": "media/metrocketry/Full Rocket Assembly.glb",
+    "type": "model",
+    "category": "metrocketry",
+    "title": "Full Rocket Assembly",
+    "caption": "",
+    "alt": "Full Rocket Assembly",
+    "featured": false,
+    "w": 1920,
+    "h": 1080,
+    "poster": null
+  },
+  {
+    "alt": "VID 20251107 WA0001 (1)",
+    "featured": false,
+    "w": 848,
+    "h": 480,
+    "poster": "media/_posters/VID-20251107-WA0001 (1).jpg"
+  },
   {
     "id": "pid/VID-20251107-WA0001 (1)",
     "src": "media/pid/VID-20251107-WA0001 (1).mp4",
@@ -598,19 +618,6 @@ window.MEDIA = [
     "w": 848,
     "h": 480,
     "poster": "media/_posters/VID-20251107-WA0001 (1).jpg"
-  },
-  {
-    "id": "projects/hardware-prototype-demo",
-    "src": "media/projects/hardware-prototype-demo.mp4",
-    "type": "video",
-    "category": "projects",
-    "title": "Hardware prototype demo",
-    "caption": "Bench demo of a 3D-printed truss housing with servo and microcontroller wiring.",
-    "alt": "Hardware prototype demo",
-    "featured": false,
-    "w": 480,
-    "h": 854,
-    "poster": "media/_posters/hardware-prototype-demo.jpg"
   },
   {
     "id": "radiation/plot1_energy_deposition",
@@ -704,6 +711,32 @@ window.MEDIA = [
     "poster": null
   },
   {
+    "id": "radiation/IAC-26_Cheema_Manuscript.pdf",
+    "src": "media/radiation/IAC-26_Cheema_Manuscript.pdf",
+    "type": "pdf",
+    "category": "radiation",
+    "title": "IAC-26 Cheema Manuscript",
+    "caption": "",
+    "alt": "IAC-26 Cheema Manuscript",
+    "featured": false,
+    "w": 1980,
+    "h": 1800,
+    "poster": null
+  },
+  {
+    "id": "radiation/AER_870__Undergraduate_Thesis__2025_26__Noordeep_revised.pdf",
+    "src": "media/radiation/AER_870__Undergraduate_Thesis__2025_26__Noordeep_revised.pdf",
+    "type": "pdf",
+    "category": "radiation",
+    "title": "AER 870 Undergraduate Thesis 2025 26 Noordeep Revised",
+    "caption": "",
+    "alt": "AER 870 Undergraduate Thesis 2025 26 Noordeep Revised",
+    "featured": false,
+    "w": 1980,
+    "h": 1800,
+    "poster": null
+  },
+  {
     "id": "research_wind_tunnel/20231213_135004",
     "src": "media/research_wind_tunnel/20231213_135004.jpg",
     "type": "image",
@@ -765,6 +798,19 @@ window.MEDIA = [
     "alt": "IMG 9902",
     "featured": false,
     "w": 1350,
+    "h": 1800,
+    "poster": null
+  },
+  {
+    "id": "collins/AERIAS TMU Presentation_NoordeepC.pdf",
+    "src": "media/collins/AERIAS TMU Presentation_NoordeepC.pdf",
+    "type": "pdf",
+    "category": "collins",
+    "title": "AERIAS TMU Presentation NoordeepC",
+    "caption": "",
+    "alt": "AERIAS TMU Presentation NoordeepC",
+    "featured": false,
+    "w": 1980,
     "h": 1800,
     "poster": null
   }
