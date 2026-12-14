@@ -23,6 +23,47 @@
   }
   const catLabel = (c) => (S.categories && S.categories[c]) || c.replace(/[-_]/g, " ").replace(/^./, (m) => m.toUpperCase());
   const byCat = (c) => MEDIA.filter((m) => m.category === c);
+  
+  function mediaPlaceholder(m) {
+    const icons = {
+      pdf: ["PDF", "file-pdf"],
+      video: ["VIDEO", "video"],
+      model: ["3D MODEL", "box"]
+    };
+
+    const [label, icon] = icons[m.type] || ["MEDIA", "file"];
+
+    return el("div", {
+      class: "media-placeholder",
+      "aria-label": label
+    },
+      el("span", { class: "media-placeholder-icon", text: icon === "file-pdf" ? "PDF" : icon === "box" ? "3D" : "▶" }),
+      el("b", { text: m.title || label }),
+      el("small", { text: label })
+    );
+  }
+
+  function mediaPreview(m) {
+    if (m.type === "image") {
+      return el("img", {
+        src: m.src,
+        alt: m.alt || m.title || "",
+        loading: "lazy",
+        decoding: "async"
+      });
+    }
+
+    if (m.type === "video" && m.poster) {
+      return el("img", {
+        src: m.poster,
+        alt: m.alt || m.title || "",
+        loading: "lazy"
+      });
+    }
+
+    return mediaPlaceholder(m);
+  }
+
   const pad = (n, l = 2) => String(n).padStart(l, "0");
   const reveal = (node, i = 0) => { node.classList.add("reveal"); node.style.setProperty("--d", Math.min(i * 0.07, 0.5) + "s"); return node; };
 
@@ -199,9 +240,34 @@
     );
     if (items.length) {
       const strip = el("div", { class: "mstrip" });
-      items.forEach((m, idx) => strip.append(el("button", { type: "button", "aria-label": `Open ${m.title}`, onclick: () => openLightbox(items, idx) },
-        el("img", { src: m.type === "image" ? m.src : m.poster || "", alt: m.alt, loading: "lazy" }),
-        m.type === "video" ? el("span", { class: "play", style: "transform:scale(.55)" }) : null)));
+      
+items.forEach((m, idx) => {
+  const thumb = el("button", {
+    type: "button",
+    class: "media-thumb",
+    "aria-label": `Open ${m.title}`,
+    onclick: () => openLightbox(items, idx)
+  });
+
+  thumb.append(mediaPreview(m));
+
+  if (m.type === "video") {
+    thumb.append(el("span", {
+      class: "play",
+      style: "transform:scale(.55)"
+    }));
+  }
+
+  if (m.type === "model") {
+    thumb.append(el("span", {
+      class: "media-type-label",
+      text: "INTERACTIVE 3D"
+    }));
+  }
+
+  strip.append(thumb);
+});
+
       body.append(el("h4", { class: "mono", text: "FROM THE FIELD", style: "margin-top:.5rem" }), strip);
     }
     modal.setAttribute("aria-labelledby", "mTitle");
@@ -227,12 +293,38 @@
   function renderGallery(cat) {
     galleryList = cat === "all" ? MEDIA : byCat(cat);
     mas.replaceChildren();
-    galleryList.forEach((m, idx) => {
-      const img = el("img", { src: m.type === "image" ? m.src : m.poster || "", alt: m.alt, loading: "lazy", decoding: "async", width: m.w || null, height: m.h || null });
-      const tile = el("button", { class: "tile", type: "button", "aria-label": `Open ${m.title}`, onclick: () => openLightbox(galleryList, idx) },
-        img, m.type === "video" ? el("span", { class: "play" }) : null,
-        el("span", { class: "tile-cap" }, el("b", { text: m.title }), el("span", { text: catLabel(m.category) })));
-      mas.append(tile);
+   
+galleryList.forEach((m, idx) => {
+  const tile = el("button", {
+    class: "tile",
+    type: "button",
+    "aria-label": `Open ${m.title}`,
+    onclick: () => openLightbox(galleryList, idx)
+  });
+
+  tile.append(mediaPreview(m));
+
+  if (m.type === "video") {
+    tile.append(el("span", { class: "play" }));
+  }
+
+  if (m.type === "model") {
+    tile.append(el("span", {
+      class: "media-type-label",
+      text: "3D MODEL"
+    }));
+  }
+
+  tile.append(
+    el("span", { class: "tile-cap" },
+      el("b", { text: m.title }),
+      el("span", { text: catLabel(m.category) })
+    )
+  );
+
+  mas.append(tile);
+});
+
     });
     if (!galleryList.length) mas.append(el("p", { class: "empty", text: "Nothing here yet. Add photos to the media folder." }));
   }
@@ -243,14 +335,68 @@
   /* ---------- lightbox (a <dialog>, so it stacks above the project modal) ---------- */
   const lb = $("#lb"), stage = $("#lbStage"), cap = $("#lbCap");
   let lbList = [], lbI = 0;
-  function paint() {
-    const m = lbList[lbI]; stage.replaceChildren();
-    stage.append(m.type === "video"
-      ? el("video", { src: m.src, poster: m.poster || null, controls: true, autoplay: true, playsinline: true, loop: true })
-      : el("img", { src: m.src, alt: m.alt }));
-    cap.replaceChildren(el("b", { text: m.title }), el("span", { text: [m.caption, `${lbI + 1} / ${lbList.length}`].filter(Boolean).join("  ·  ") }));
-    const multi = lbList.length > 1; $("#lbPrev").hidden = $("#lbNext").hidden = !multi;
+  
+function paint() {
+  const m = lbList[lbI];
+  stage.replaceChildren();
+
+  if (m.type === "video") {
+    stage.append(
+      el("video", {
+        src: m.src,
+        poster: m.poster || null,
+        controls: true,
+        autoplay: true,
+        playsinline: true,
+        loop: true
+      })
+    );
+
+  } else if (m.type === "pdf") {
+    stage.append(
+      el("iframe", {
+        class: "pdf-viewer",
+        src: m.src,
+        title: m.title || "PDF document",
+        loading: "lazy"
+      })
+    );
+
+  } else if (m.type === "model") {
+    stage.append(
+      el("model-viewer", {
+        src: m.src,
+        "camera-controls": true,
+        "auto-rotate": true,
+        "shadow-intensity": "1",
+        exposure: "1",
+        alt: m.alt || m.title || "3D model"
+      })
+    );
+
+  } else {
+    stage.append(
+      el("img", {
+        src: m.src,
+        alt: m.alt || m.title || ""
+      })
+    );
   }
+
+  cap.replaceChildren(
+    el("b", { text: m.title }),
+    el("span", {
+      text: [
+        m.caption,
+        `${lbI + 1} / ${lbList.length}`
+      ].filter(Boolean).join("  ·  ")
+    })
+  );
+
+  const multi = lbList.length > 1;
+  $("#lbPrev").hidden = $("#lbNext").hidden = !multi;
+}
+
   function openLightbox(list, i) { lbList = list; lbI = i; paint(); if (!lb.open) lb.showModal(); }
   const go = (d) => { lbI = (lbI + d + lbList.length) % lbList.length; paint(); };
   $("#lbPrev").onclick = () => go(-1); $("#lbNext").onclick = () => go(1); $("#lbClose").onclick = () => lb.close();
