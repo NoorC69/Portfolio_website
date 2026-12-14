@@ -245,7 +245,7 @@ window.SITE = {
       title: "MET Rocketry Structures",
       kicker: "Deimos · Phobos · Aquilla",
       area: "structures",
-      media: "rocketry",
+      media: "metrocketry",
       summary: "FEA and CFD for competition rockets launched at Spaceport America.",
       what: "Structural and aerodynamic analysis of airframe components to keep rockets intact from max thrust through supersonic flight.",
       how: [
