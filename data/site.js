@@ -20,12 +20,15 @@ window.SITE = {
 
   /* Labels for media folders (media/<folder>/). Unknown folders get a title-cased label. */
   categories: {
-    cansat: "CanSat",
-    capstone: "Capstone",
-    rocketry: "Rocketry",
-    leadership: "Leadership",
-    projects: "Prototypes"
-  },
+  cansat: "CanSat",
+  capstone: "Capstone",
+  metrocketry: "Rocketry",
+  leadership: "Leadership",
+  aeris: "AERIS",
+  radiation: "Radiation Shielding",
+  research_wind_tunnel: "Wind Tunnel Research",
+  rheos: "Project Rheos"
+},
 
   stats: [
     { value: "1st", label: "in Canada at the international CanSat competition (8th globally)" },
@@ -209,7 +212,7 @@ window.SITE = {
       title: "Regolith Radiation Shielding",
       kicker: "Undergraduate research · Dr. A. de Ruiter",
       area: "isru",
-      media: "shielding",
+      media: "radiation",
       summary: "Modular 3D-printed shielding concepts from HDPE–regolith composites for lunar and Martian habitats.",
       what: "Designed shielding concepts from regolith-based composites, weighing hydrogen-rich polymers, mass efficiency and habitat-level manufacturability.",
       how: [
@@ -299,7 +302,7 @@ window.SITE = {
       title: "Wind-Tunnel Rotary Table",
       kicker: "Undergraduate research assistant · 2023",
       area: "structures",
-      media: "rotary",
+      media: "research_wind_tunnel",
       summary: "A modular, precision angle-of-attack table for airfoil testing.",
       what: "Redesigned the wind tunnel rotary system for precision, usability and durability, accommodating different airfoil configurations.",
       how: [
