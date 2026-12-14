@@ -193,10 +193,25 @@
   }
   projects.forEach((p, i) => {
     const items = p.media ? byCat(p.media) : [];
-    const cover = items.find((m) => m.type === "image") || items.find((m) => m.poster);
+    const cover =
+    items.find((m) => m.type === "image") ||
+    items.find((m) => m.poster) ||
+    items.find((m) => m.type === "pdf" || m.type === "model");
     const media = el("div", { class: "card-media" });
-    if (cover) media.append(el("img", { src: cover.type === "image" ? cover.src : cover.poster, alt: "", loading: "lazy", decoding: "async" }));
-    else media.append(blueprint(i));
+    if (cover) {
+  if (cover.type === "image" || cover.poster) {
+    media.append(el("img", {
+      src: cover.type === "image" ? cover.src : cover.poster,
+      alt: "",
+      loading: "lazy",
+      decoding: "async"
+    }));
+  } else {
+    media.append(mediaPreview(cover));
+  }
+} else {
+  media.append(blueprint(i));
+}
     if (items.length) media.append(el("span", { class: "media-count", text: `${items.length} ${items.length === 1 ? "ITEM" : "ITEMS"}` }));
     const card = el("button", { class: "card" + (p.featured ? " feat" : ""), type: "button", "data-area": p.area, "aria-haspopup": "dialog", onclick: () => openProject(p) },
       media,
