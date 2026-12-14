@@ -768,4 +768,30 @@ window.MEDIA = [
     "h": 1800,
     "poster": null
   }
+  {
+    "id": "rheos/Project Rheos SRR Review v2.pdf",
+    "src": "media/rheos/Project Rheos SRR Review v2.pdf",
+    "type": "pdf",
+    "category": "rheos",
+    "title": "Project SRR Review",
+    "caption": "",
+    "alt": "",
+    "featured": false,
+    "w": 1920,
+    "h": 1800,
+    "poster": null
+  }
+  {
+    "id": "rheos/Project_Rheos_MDR.pdf",
+    "src": "media/rheos/Project_Rheos_MDR",
+    "type": "pdf",
+    "category": "rheos",
+    "title": "Project MDR Review",
+    "caption": "",
+    "alt": "",
+    "featured": false,
+    "w": 1920,
+    "h": 1800,
+    "poster": null
+  }
 ];
