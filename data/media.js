@@ -236,6 +236,19 @@ window.MEDIA = [
     "poster": null
   },
   {
+    "id": "collins/AERIAS TMU Presentation_NoordeepC",
+    "src": "media/collins/AERIAS TMU Presentation_NoordeepC.pdf",
+    "type": "pdf",
+    "category": "collins",
+    "title": "AERIAS TMU Presentation NoordeepC",
+    "caption": "",
+    "alt": "AERIAS TMU Presentation NoordeepC",
+    "featured": false,
+    "w": null,
+    "h": null,
+    "poster": null
+  },
+  {
     "id": "drone/20251109_165456",
     "src": "media/drone/20251109_165456.jpg",
     "type": "image",
@@ -586,8 +599,8 @@ window.MEDIA = [
     "h": 1280,
     "poster": null
   },
-    {
-    "id": "metrocketry/Full Rocket Assembly.glb",
+  {
+    "id": "metrocketry/Full Rocket Assembly",
     "src": "media/metrocketry/Full Rocket Assembly.glb",
     "type": "model",
     "category": "metrocketry",
@@ -595,8 +608,8 @@ window.MEDIA = [
     "caption": "",
     "alt": "Full Rocket Assembly",
     "featured": false,
-    "w": 1920,
-    "h": 1080,
+    "w": null,
+    "h": null,
     "poster": null
   },
   {
@@ -611,6 +624,32 @@ window.MEDIA = [
     "w": 848,
     "h": 480,
     "poster": "media/_posters/VID-20251107-WA0001 (1).jpg"
+  },
+  {
+    "id": "radiation/AER_870__Undergraduate_Thesis__2025_26___Noordeep_revised",
+    "src": "media/radiation/AER_870__Undergraduate_Thesis__2025_26___Noordeep_revised.pdf",
+    "type": "pdf",
+    "category": "radiation",
+    "title": "AER 870  Undergraduate Thesis  2025 26   Noordeep revised",
+    "caption": "",
+    "alt": "AER 870  Undergraduate Thesis  2025 26   Noordeep revised",
+    "featured": false,
+    "w": null,
+    "h": null,
+    "poster": null
+  },
+  {
+    "id": "radiation/IAC-26_Cheema_Manuscript",
+    "src": "media/radiation/IAC-26_Cheema_Manuscript.pdf",
+    "type": "pdf",
+    "category": "radiation",
+    "title": "IAC 26 Cheema Manuscript",
+    "caption": "",
+    "alt": "IAC 26 Cheema Manuscript",
+    "featured": false,
+    "w": null,
+    "h": null,
+    "poster": null
   },
   {
     "id": "radiation/plot1_energy_deposition",
@@ -704,32 +743,6 @@ window.MEDIA = [
     "poster": null
   },
   {
-    "id": "radiation/IAC-26_Cheema_Manuscript.pdf",
-    "src": "media/radiation/IAC-26_Cheema_Manuscript.pdf",
-    "type": "pdf",
-    "category": "radiation",
-    "title": "IAC-26 Cheema Manuscript",
-    "caption": "",
-    "alt": "IAC-26 Cheema Manuscript",
-    "featured": false,
-    "w": 1980,
-    "h": 1800,
-    "poster": null
-  },
-  {
-    "id": "radiation/AER_870__Undergraduate_Thesis__2025_26__Noordeep_revised.pdf",
-    "src": "media/radiation/AER_870__Undergraduate_Thesis__2025_26__Noordeep_revised.pdf",
-    "type": "pdf",
-    "category": "radiation",
-    "title": "AER 870 Undergraduate Thesis 2025 26 Noordeep Revised",
-    "caption": "",
-    "alt": "AER 870 Undergraduate Thesis 2025 26 Noordeep Revised",
-    "featured": false,
-    "w": 1980,
-    "h": 1800,
-    "poster": null
-  },
-  {
     "id": "research_wind_tunnel/20231213_135004",
     "src": "media/research_wind_tunnel/20231213_135004.jpg",
     "type": "image",
@@ -795,42 +808,29 @@ window.MEDIA = [
     "poster": null
   },
   {
-    "id": "collins/AERIAS TMU Presentation_NoordeepC.pdf",
-    "src": "media/collins/AERIAS TMU Presentation_NoordeepC.pdf",
-    "type": "pdf",
-    "category": "collins",
-    "title": "AERIAS TMU Presentation NoordeepC",
-    "caption": "",
-    "alt": "AERIAS TMU Presentation NoordeepC",
-    "featured": false,
-    "w": 1980,
-    "h": 1800,
-    "poster": null
-  },
-  {
-    "id": "rheos/Project Rheos SRR Review v2.pdf",
+    "id": "rheos/Project Rheos SRR Review v2",
     "src": "media/rheos/Project Rheos SRR Review v2.pdf",
     "type": "pdf",
     "category": "rheos",
-    "title": "Project SRR Review",
+    "title": "Project Rheos SRR Review v2",
     "caption": "",
-    "alt": "",
+    "alt": "Project Rheos SRR Review v2",
     "featured": false,
-    "w": 1920,
-    "h": 1800,
+    "w": null,
+    "h": null,
     "poster": null
   },
   {
-    "id": "rheos/Project_Rheos_MDR.pdf",
+    "id": "rheos/Project_Rheos_MDR",
     "src": "media/rheos/Project_Rheos_MDR.pdf",
     "type": "pdf",
     "category": "rheos",
-    "title": "Project MDR Review",
+    "title": "Project Rheos MDR",
     "caption": "",
-    "alt": "",
+    "alt": "Project Rheos MDR",
     "featured": false,
-    "w": 1920,
-    "h": 1800,
+    "w": null,
+    "h": null,
     "poster": null
   }
 ];

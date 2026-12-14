@@ -14,6 +14,8 @@ What "optimize" does (only to files that need it):
   * videos without a poster -> poster frame saved in media/_posters/ (needs: ffmpeg)
 Originals of converted videos/photos are moved to media/_originals/ (git-ignored).
 
+Also listed on the site: .pdf documents and .glb/.gltf 3D models.
+
 Folders: every sub-folder of media/ is a category (cansat, capstone, ...).
 Folders starting with "_" are ignored. Captions live in media/captions.json,
 keyed by "<category>/<filename-without-extension>".
@@ -35,6 +37,7 @@ OUT = ROOT / "data" / "media.js"
 CAPTIONS = MEDIA / "captions.json"
 
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+HEIC = {".heic", ".heif"}
 VID = {".mp4", ".webm"}
 PDF = {".pdf"}
 MODEL = {".glb", ".gltf"}
@@ -177,19 +180,21 @@ def main():
         for f in sorted(p for p in c.iterdir() if p.is_file()):
             ext = f.suffix.lower()
             if ext in IMG:
-            kind = "image"
+                kind = "image"
             elif ext in VID:
-            kind = "video"
+                kind = "video"
             elif ext in PDF:
-            kind = "pdf"
+                kind = "pdf"
             elif ext in MODEL:
-            kind = "model"
+                kind = "model"
             else:
                 continue
+
             key = f"{c.name}/{f.stem}"
             meta = captions.get(key, {})
             w = h = None
             poster = None
+
             if kind == "image" and Image is not None:
                 try:
                     with Image.open(f) as im:
@@ -201,12 +206,13 @@ def main():
                 pp = MEDIA / "_posters" / f"{f.stem}.jpg"
                 if pp.exists():
                     poster = pp.relative_to(ROOT).as_posix()
-                    if w is None:
+                    if w is None and Image is not None:
                         try:
                             with Image.open(pp) as im:
                                 w, h = im.size
                         except Exception:
                             pass
+
             items.append({
                 "id": key,
                 "src": f.relative_to(ROOT).as_posix(),
@@ -230,8 +236,11 @@ def main():
         "// Add files to media/<category>/ and (optionally) captions to media/captions.json.\n"
         "window.MEDIA = " + json.dumps(items, indent=2, ensure_ascii=False) + ";\n",
         encoding="utf-8")
+
+    counts = {k: sum(i["type"] == k for i in items) for k in ("image", "video", "pdf", "model")}
     print(f"Wrote {OUT.relative_to(ROOT)} - {len(items)} items "
-          f"({sum(i['type']=='image' for i in items)} photos, {sum(i['type']=='video' for i in items)} videos)")
+          f"({counts['image']} photos, {counts['video']} videos, "
+          f"{counts['pdf']} PDFs, {counts['model']} 3D models)")
     return 0
 
 
